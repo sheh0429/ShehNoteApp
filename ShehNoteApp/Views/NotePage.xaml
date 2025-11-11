@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShehNoteApp.ViewModels"
+             x:Class="ShehNoteApp.Views.NotePage"
+             Title="Edit Note"
+             x:DataType="viewModels:NoteViewModel">
+
+    <ContentPage.BindingContext>
+        <viewModels:NoteViewModel/>
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Spacing="10" Margin="10">
+
+        <Frame CornerRadius="10" Padding="10" BorderColor="{StaticResource BorderColor}" HasShadow="True">
+            <Editor Placeholder="Enter your note..."
+                    Text="{Binding Text}" />
+        </Frame>
+
+        <Label Text="{Binding CharCountDisplay}" 
+               Style="{StaticResource DateLabel}"
+               HorizontalOptions="End"
+               Margin="0,-5,5,0"/>
+
+        <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+            <Button Grid.Column="0"
+                    Text="Save"
+                    Command="{Binding SaveCommand}" />
+
+            <Button Grid.Column="1"
+                    Text="Delete"
+                    Command="{Binding DeleteCommand}"
+                    BackgroundColor="{StaticResource DeleteColor}" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentPage>

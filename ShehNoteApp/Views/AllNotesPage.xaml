@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShehNoteApp.ViewModels"
+             x:Class="ShehNoteApp.Views.AllNotesPage"
+             Title="Sheh's Notes App"
+             NavigatedTo="ContentPage_NavigatedTo"
+             x:DataType="viewModels:NotesViewModel">
+
+    <ContentPage.BindingContext>
+        <viewModels:NotesViewModel/>
+    </ContentPage.BindingContext>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Add" Command="{Binding NewCommand}" IconImageSource="{FontImage Glyph='+', Color={StaticResource White}, Size=22}" />
+    </ContentPage.ToolbarItems>
+
+    <Grid>
+
+        <VerticalStackLayout IsVisible="{Binding AllNotes.Count, Converter={StaticResource CountToVisibilityConverter}, ConverterParameter='Invert'}"
+                             VerticalOptions="Center"
+                             HorizontalOptions="Center"
+                             Spacing="15">
+
+            <Image Source="writingnote.png" 
+                   HeightRequest="150" 
+                   WidthRequest="150"
+                   Opacity="0.8"/>
+            <Label Text="No notes yet!" 
+                   Style="{StaticResource TitleLabel}"
+                   HorizontalOptions="Center" />
+            <Label Text="Tap '+' to add your first note." 
+                   Style="{StaticResource DateLabel}"
+                   HorizontalOptions="Center" />
+        </VerticalStackLayout>
+
+        <CollectionView x:Name="notesCollection"
+                        IsVisible="{Binding AllNotes.Count, Converter={StaticResource CountToVisibilityConverter}}"
+                        ItemsSource="{Binding AllNotes}"
+                        Margin="10"
+                        SelectionMode="Single"
+                        SelectionChangedCommand="{Binding SelectNoteCommand}"
+                        SelectionChangedCommandParameter="{Binding Source={RelativeSource Self}, Path=SelectedItem}">
+
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10" />
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:NoteViewModel">
+
+                    <Frame Padding="0" CornerRadius="10" HasShadow="True" BorderColor="{StaticResource BorderColor}"
+                           BackgroundColor="{StaticResource CardBackgroundColor}">
+
+                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="10,*" Padding="15">
+
+                            <BoxView Grid.RowSpan="2" Grid.Column="0"
+                                     Color="{StaticResource Secondary}" 
+                                     WidthRequest="5" 
+                                     CornerRadius="3"
+                                     VerticalOptions="Fill"/>
+
+                            <Label Grid.Row="0" Grid.Column="1" 
+                                   Text="{Binding Text}" 
+                                   Style="{StaticResource TitleLabel}"
+                                   MaxLines="1"
+                                   LineBreakMode="TailTruncation"/>
+
+                            <Label Grid.Row="1" Grid.Column="1"
+                                   Text="{Binding Date, StringFormat='{0:MMMM d, yyyy}'}" 
+                                   Style="{StaticResource DateLabel}"/>
+
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+
+</ContentPage>
